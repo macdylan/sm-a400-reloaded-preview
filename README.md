@@ -26,6 +26,7 @@ machining, running on the Artisan's built-in 7-inch touchscreen.
 - [What's new in this release](#whats-new-in-this-release)
 - [What's in the preview](#whats-in-the-preview)
 - [Installing and rolling back](#installing-and-rolling-back)
+- [First FDM print](#first-fdm-print)
 - [Known issues](#known-issues)
 - [Project status](#project-status)
 - [Feedback](#feedback)
@@ -174,6 +175,20 @@ as the factory original — **no hardware modifications required**.
 To return to the official firmware, download the official package from Snapmaker and flash
 it the same way; the controller firmware is rolled back along with it. For full steps,
 failure handling, and caveats, see **[Install and rollback](INSTALL.md)**.
+
+## First FDM print
+
+Before your first FDM print, do two things:
+
+1. **On-screen calibration**: Home → Calibration center, run **Z Offset Calibration** first,
+   then **Bed Leveling**. The print start reuses the probe reference and the bed mesh; without
+   these two, nozzle cleaning and Z probing are refused by the firmware.
+2. **Slicer setup**: follow the [OrcaSlicer setup guide](ORCA.md) to paste the start / end /
+   tool-change blocks by hand. Once the related Snapmaker Orca / OrcaSlicer features are merged
+   and released, the preset will include them and no manual setup will be needed.
+
+Both are one-time jobs. Every print afterwards cleans the nozzle, probes Z, and purges
+automatically, with stage cards shown on screen.
 
 ## Known issues
 
